@@ -127,7 +127,7 @@ export PATH="$HOME/.local/bin:$PATH"
 export PATH="/Library/TeX/texbin/xelatex:$PATH"
 
 
-CLAUDE_CODE_NO_FLICKER=1
+export CLAUDE_CODE_NO_FLICKER=1
 
 export PATH="$HOME/Library/Python/3.9/bin:$PATH"
 
