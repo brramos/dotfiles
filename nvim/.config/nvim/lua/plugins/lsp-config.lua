@@ -28,7 +28,6 @@ return {
       for _, server in ipairs({ "lua_ls", "ts_ls", "clangd" }) do
         vim.lsp.config(server, { capabilities = capabilities })
       end
-      vim.lsp.enable({ "lua_ls", "ts_ls", "clangd" })
 
       -- Python: pyright for types/completion/navigation, ruff for lint + format
       vim.lsp.config("pyright", {
@@ -39,7 +38,6 @@ return {
         },
       })
       vim.lsp.config("ruff", { capabilities = capabilities })
-      vim.lsp.enable({ "pyright", "ruff" })
 
       -- Let pyright own hover; ruff only lints/formats
       vim.api.nvim_create_autocmd("LspAttach", {
@@ -79,6 +77,7 @@ return {
       vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
       vim.keymap.set("n", "<leader>gd", vim.lsp.buf.definition, {})
       vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, {})
+      vim.keymap.set("n", "<leader>cf", vim.lsp.buf.format, {})
       vim.keymap.set("n", "<leader>gr", vim.lsp.buf.references, {})
       vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, {})
       vim.keymap.set("n", "<leader>e", vim.diagnostic.open_float, {})

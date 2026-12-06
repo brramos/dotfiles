@@ -1,7 +1,4 @@
+-- Maps <C-h/j/k/l> to move between Neovim splits and tmux panes
 return {
   "christoomey/vim-tmux-navigator",
-  vim.keymap.set("n", "C-h", ":TmuxNavigateLeft<CR>"),
-  vim.keymap.set("n", "C-j", ":TmuxNavigateDown<CR>"),
-  vim.keymap.set("n", "C-k", ":TmuxNavigateUp<CR>"),
-  vim.keymap.set("n", "C-l", ":TmuxNavigateRight<CR>"),
 }

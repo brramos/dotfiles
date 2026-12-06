@@ -3,17 +3,14 @@ return {
   dependencies = {
     "rcarriga/nvim-dap-ui",
     "nvim-neotest/nvim-nio",
-    "leoluz/nvim-dap-go",
     "mfussenegger/nvim-dap-python",
     "theHamsta/nvim-dap-virtual-text",
-    "vadimcn/codelldb",
   },
   config = function()
     local dap = require("dap")
     local dapui = require("dapui")
 
     require("dapui").setup()
-    require("dap-go").setup()
     require("nvim-dap-virtual-text").setup() -- show variable values inline
 
     -- Python: debugpy installed by Mason. The debuggee runs with the active
@@ -24,27 +21,6 @@ return {
     vim.fn.sign_define("DapBreakpoint", { text = "●", texthl = "DiagnosticError" })
     vim.fn.sign_define("DapBreakpointCondition", { text = "◆", texthl = "DiagnosticWarn" })
     vim.fn.sign_define("DapStopped", { text = "▶", texthl = "DiagnosticOk", linehl = "Visual" })
-
-    dap.adapters.codelldb = {
-      type = "executable",
-      command = "codelldb", -- or if not in $PATH: "/absolute/path/to/codelldb"
-
-      -- On windows you may have to uncomment this:
-      -- detached = false,
-    }
-
-    dap.configurations.cpp = {
-      {
-        name = "Launch file",
-        type = "codelldb",
-        request = "launch",
-        program = function()
-          return vim.fn.input("Path to executable: ", vim.fn.getcwd() .. "/", "file")
-        end,
-        cwd = "${workspaceFolder}",
-        stopOnEntry = false,
-      },
-    }
 
     dap.listeners.before.attach.dapui_config = function()
       dapui.open()
