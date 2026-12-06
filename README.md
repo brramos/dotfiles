@@ -32,6 +32,15 @@ The `rex` folder holds `~/.config/rex/init.lua`, Rex's config for key bindings, 
 
 The file starts with commented examples (zoom, split below, pane focus, a resize mode). Remove the leading `--` to turn one on. Docs: https://www.superlogical.com/rex/docs
 
+### Theme
+Rex uses the TokyoNight Night theme, the same colors as Neovim's `tokyonight-night`. The theme is an app setting, not part of `init.lua`, so set it once per Mac. Either run **Import Theme File** from the Rex command palette, or turn on Remote Control (Rex Settings > General) and run:
+
+```sh
+rex -C <client> do client.theme.import path="/Applications/Ghostty.app/Contents/Resources/ghostty/themes/TokyoNight Night"
+```
+
+`rex client ls` shows the client name. The theme file comes with Ghostty.
+
 ## Learn to stow
 1. Create folder for the app that needs a config
 2. Inside folder, create the same folder structure the app needs
