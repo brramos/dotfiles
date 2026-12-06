@@ -23,6 +23,15 @@ What it sets up:
 ### Machine-specific settings
 Put anything that shouldn't be in this public repo (work settings, keys, tokens) in `~/.zshrc.local`. `.zshrc` loads it at the end if it exists. It is not part of the repo.
 
+## Rex
+The `rex` folder holds `~/.config/rex/init.lua`, Rex's config for key bindings, key modes and custom actions. Font, theme and font size are set in the Rex app instead.
+
+1. From dotfiles folder, run `stow rex`
+2. Check the file loads: `rex config check`
+3. After editing, apply it: `rex config reload`
+
+The file starts with commented examples (zoom, split below, pane focus, a resize mode). Remove the leading `--` to turn one on. Docs: https://www.superlogical.com/rex/docs
+
 ## Learn to stow
 1. Create folder for the app that needs a config
 2. Inside folder, create the same folder structure the app needs
