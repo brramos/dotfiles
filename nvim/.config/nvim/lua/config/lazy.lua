@@ -19,5 +19,5 @@ require("lazy").setup({
 		{ import = "plugins" },
 	},
 	install = { colorscheme = { "tokyonight-night" } },
-	checker = { enabled = true },
+	checker = { enabled = true, notify = false }, -- check quietly; see updates in :Lazy
 })
