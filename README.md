@@ -6,6 +6,23 @@
 3. From dotfiles folder, un-stow config for app, e.g. `stow aerospace`
 4. Confirm configuration is created inside `.config` folder
 
+## zsh
+The `zsh` folder holds `.zshrc`, `.zshenv` and `.zprofile`. Stow links them into your home folder.
+
+1. Install [Oh My Zsh](https://ohmyz.sh) (`.zshrc` loads it from `~/.oh-my-zsh`)
+2. Move any existing `~/.zshrc`, `~/.zshenv` and `~/.zprofile` out of the way; stow won't replace real files
+3. From dotfiles folder, run `stow zsh`
+4. Confirm `~/.zshrc` is a symlink: `ls -la ~/.zshrc`
+5. Open a new terminal tab
+
+What it sets up:
+- `EDITOR` is `nvim` (in `.zshenv`, so every shell and program gets it)
+- `vi` and `vim` open Neovim
+- Miniconda from `/opt/miniconda3`, if installed
+
+### Machine-specific settings
+Put anything that shouldn't be in this public repo (work settings, keys, tokens) in `~/.zshrc.local`. `.zshrc` loads it at the end if it exists. It is not part of the repo.
+
 ## Learn to stow
 1. Create folder for the app that needs a config
 2. Inside folder, create the same folder structure the app needs
