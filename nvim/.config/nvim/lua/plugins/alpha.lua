@@ -26,6 +26,10 @@ return {
       [[                                                                       ]],
     }
 
+    -- One recent-files list, scoped to the folder Neovim was opened in
+    -- (the default also adds a global list, which duplicates it when opened from ~)
+    dashboard.mru_sections = { "mru_cwd" }
+
     alpha.setup(dashboard.opts)
   end,
 }
